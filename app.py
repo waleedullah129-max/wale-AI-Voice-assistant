@@ -7,6 +7,14 @@ import streamlit as st
 from groq import Groq
 from gtts import gTTS
 from dotenv import load_dotenv
+import streamlit as st
+
+st.write("Checking Streamlit Secrets...")
+
+st.write(
+    "GROQ_API_KEY exists:",
+    "GROQ_API_KEY" in st.secrets
+)
 
 # --------------------------------------------------
 # CONFIGURATION
