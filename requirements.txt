@@ -5,3 +5,7 @@ openai
 python-dotenv
 streamlit
  
+streamlit
+groq
+gTTS
+python-dotenv
