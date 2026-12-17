@@ -103,14 +103,24 @@ if "voice_enabled" not in st.session_state:
 # GROQ CLIENT
 # --------------------------------------------------
 
+import os
+import streamlit as st
+from groq import Groq
+
 api_key = os.getenv("GROQ_API_KEY")
 
 if not api_key:
-    st.error("GROQ_API_KEY is missing. Set your API key before running the app.")
-    st.info('PowerShell: $env:GROQ_API_KEY="your_groq_api_key"')
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        api_key = None
+
+if not api_key:
+    st.error("API key missing. Please check Streamlit Cloud Secrets.")
     st.stop()
 
 client = Groq(api_key=api_key)
+
 
 
 # --------------------------------------------------
